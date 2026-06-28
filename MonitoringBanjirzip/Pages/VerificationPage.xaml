@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MonitoringBanjir.Pages.VerificationPage"
+             Title="Verifikasi Identitas">
+
+    <Grid>
+        <!-- Background Image -->
+        <Image Source="flood_bg.jpg" Aspect="AspectFill" />
+        
+        <!-- Dark Overlay -->
+        <BoxView BackgroundColor="#33000000" />
+
+        <ScrollView>
+            <VerticalStackLayout Padding="24,32" Spacing="20"
+                                 HorizontalOptions="Center"
+                                 MaximumWidthRequest="500"
+                                 WidthRequest="400">
+
+                <!-- Header -->
+                <Label Text="VERIFIKASI IDENTITAS"
+                       FontSize="18" FontAttributes="Bold"
+                       TextColor="White" HorizontalOptions="Center"
+                       CharacterSpacing="2"/>
+                <Label Text="Posisikan wajah di dalam panduan oval kamera"
+                       FontSize="12" TextColor="#A5C9EB"
+                       HorizontalOptions="Center"/>
+
+                <!-- Frame Kamera — proporsional 4:3, terpusat -->
+                <Border BackgroundColor="#0A1628" Stroke="#44FFFFFF"
+                        StrokeShape="RoundRectangle 16" Padding="0"
+                        HorizontalOptions="Center"
+                        WidthRequest="360" HeightRequest="270">
+                    <Grid>
+                        <Image x:Name="CameraFeed"
+                               Aspect="AspectFill"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Fill"/>
+                        
+                        <Label x:Name="FaceDetectLabel"
+                               Text="Menunggu wajah..."
+                               FontSize="11" TextColor="#00D4FF"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="End"
+                               Margin="0,0,0,8"/>
+                    </Grid>
+                </Border>
+
+                <!-- Glass Panel for status, info and verification -->
+                <Border BackgroundColor="#D0081426"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="#33FFFFFF" StrokeThickness="1"
+                        Padding="20,16">
+                    <VerticalStackLayout Spacing="12">
+                        
+                        <!-- Status rekognisi -->
+                        <Label x:Name="StatusLabel"
+                               Text="Mempersiapkan kamera..."
+                               FontSize="13" TextColor="#F59E0B" FontAttributes="Bold"
+                               HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+
+                        <!-- Indikator Kecerahan -->
+                        <Border BackgroundColor="#15FFFFFF" Stroke="#22FFFFFF"
+                                StrokeShape="RoundRectangle 10" Padding="14,10"
+                                HorizontalOptions="Fill">
+                            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                                <Label Text="💡" FontSize="14" VerticalOptions="Center"/>
+                                <Label x:Name="BrightnessLabel"
+                                       Text="Mengarahkan kamera..."
+                                       FontSize="12" TextColor="#A5C9EB"
+                                       VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <!-- Confidence info -->
+                        <Label x:Name="ConfidenceLabel" Text=""
+                               FontSize="11" TextColor="White"
+                               HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                               
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Tombol Verifikasi -->
+                <Button x:Name="VerifyButton"
+                        Text="VERIFIKASI SEKARANG"
+                        FontSize="14" FontAttributes="Bold"
+                        TextColor="White" BackgroundColor="#0088FF"
+                        CornerRadius="12" HeightRequest="52"
+                        HorizontalOptions="Fill"
+                        IsEnabled="False"
+                        Clicked="OnVerifyClicked"/>
+
+                <Button Text="Kembali ke Halaman Masuk"
+                        FontSize="12" TextColor="#64748B"
+                        BackgroundColor="Transparent" BorderWidth="0"
+                        HorizontalOptions="Center"
+                        Clicked="OnBackClicked"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MonitoringBanjir.Models"
+             x:Class="MonitoringBanjir.Pages.ChatbotPage"
+             Title="Tanya Asisten AI">
+
+    <Grid>
+        <!-- Background Image -->
+        <Image Source="flood_bg.jpg" Aspect="AspectFill" />
+        
+        <!-- Dark Overlay -->
+        <BoxView BackgroundColor="#33000000" />
+
+        <Grid RowDefinitions="Auto,*,Auto">
+
+            <!-- Header -->
+            <Border Grid.Row="0" BackgroundColor="#D0081426"
+                    Stroke="#33FFFFFF" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 0" Padding="15">
+                <Grid ColumnDefinitions="Auto,*">
+                    <Button Grid.Column="0" Text="← Kembali" Clicked="OnBackClicked" 
+                            BackgroundColor="Transparent" TextColor="#00D4FF" FontAttributes="Bold" Margin="0,0,10,0" Padding="0"/>
+                    <HorizontalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                        <Border BackgroundColor="#1E293B" Stroke="#00D4FF"
+                                StrokeShape="RoundRectangle 20"
+                                WidthRequest="40" HeightRequest="40">
+                            <Label Text="🤖" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="Asisten AI HIDROWATCH" FontSize="16" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Selalu siap membantu" FontSize="11" TextColor="#00D4FF"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Chat Area -->
+            <CollectionView Grid.Row="1" x:Name="ChatCollectionView" 
+                            Margin="10" ItemsSource="{Binding Messages}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ChatMessage">
+                        <VerticalStackLayout Margin="0,5" HorizontalOptions="{Binding Alignment}">
+                            <Border BackgroundColor="{Binding BackgroundColor}" 
+                                    Stroke="#33FFFFFF"
+                                    StrokeThickness="1" 
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="12,8"
+                                    MaximumWidthRequest="300">
+                                <Label Text="{Binding Text}" TextColor="{Binding TextColor}" FontSize="14" LineBreakMode="WordWrap"/>
+                            </Border>
+                            <Label Text="{Binding FormattedTime}" FontSize="10" TextColor="#A5C9EB" 
+                                   HorizontalOptions="{Binding Alignment}" Margin="4,2"/>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Input Area -->
+            <Border Grid.Row="2" BackgroundColor="#D0081426" 
+                    Stroke="#33FFFFFF" StrokeThickness="1" 
+                    StrokeShape="RoundRectangle 0" Padding="10">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Border Grid.Column="0" BackgroundColor="#15FFFFFF" Stroke="#22FFFFFF" StrokeShape="RoundRectangle 20">
+                        <Entry x:Name="MessageEntry" 
+                               Placeholder="Ketik pesan Anda di sini..." 
+                               PlaceholderColor="#64748B"
+                               TextColor="White"
+                               BackgroundColor="Transparent"
+                               Margin="15,0"
+                               Completed="OnSendClicked"/>
+                    </Border>
+                    <Button Grid.Column="1" Text="KIRIM" 
+                            FontSize="12" FontAttributes="Bold"
+                            TextColor="#FFFFFF" BackgroundColor="#0088FF"
+                            BorderWidth="0"
+                            CornerRadius="20" Padding="20,0"
+                            Clicked="OnSendClicked"/>
+                </Grid>
+            </Border>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator Grid.Row="1" x:Name="LoadingIndicator" 
+                               IsRunning="False" IsVisible="False" 
+                               Color="#00D4FF" HorizontalOptions="Center" VerticalOptions="Center"/>
+        </Grid>
+    </Grid>
+</ContentPage>

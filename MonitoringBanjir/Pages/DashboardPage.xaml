@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MonitoringBanjir.Pages.DashboardPage"
+             Title="Dashboard"
+             BackgroundColor="#050D1A">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="CardStyle" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="#0A1628"/>
+                <Setter Property="Stroke" Value="#112240"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter Property="StrokeShape" Value="RoundRectangle 12"/>
+                <Setter Property="Padding" Value="16"/>
+            </Style>
+            <Style x:Key="MetricValue" TargetType="Label">
+                <Setter Property="FontSize" Value="26"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="TextColor" Value="#00D4FF"/>
+            </Style>
+            <Style x:Key="CardTitle" TargetType="Label">
+                <Setter Property="FontSize" Value="10"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="TextColor" Value="#7B9BB5"/>
+                <Setter Property="CharacterSpacing" Value="2"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ══ TOP BAR ══ -->
+        <Border Grid.Row="0" BackgroundColor="#040B16"
+                Stroke="#112240" StrokeThickness="0"
+                StrokeShape="RoundRectangle 0" Padding="20,14">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="14">
+
+                <!-- Avatar / Role Icon -->
+                <Border Grid.Column="0"
+                        BackgroundColor="#00D4FF22" Stroke="#00D4FF55"
+                        StrokeShape="RoundRectangle 24"
+                        WidthRequest="44" HeightRequest="44">
+                    <Label x:Name="RoleIcon" Text="👤" FontSize="22"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Border>
+
+                <!-- Nama + Role -->
+                <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                    <Label x:Name="WelcomeLabel" Text="—"
+                           FontSize="16" FontAttributes="Bold" TextColor="#E8F4FD"/>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label x:Name="RoleLabel" Text="—"
+                               FontSize="10" FontAttributes="Bold"
+                               TextColor="#00D4FF" CharacterSpacing="1.5"/>
+                        <Label x:Name="TimeLabel" Text=""
+                               FontSize="10" TextColor="#3D5A73"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Jam -->
+                <VerticalStackLayout Grid.Column="2" Spacing="1"
+                                     VerticalOptions="Center" HorizontalOptions="End">
+                    <Label x:Name="ClockLabel" Text="--:--:--"
+                           FontSize="15" FontAttributes="Bold"
+                           TextColor="#00D4FF" HorizontalOptions="End"/>
+                    <Label x:Name="DateLabel" Text="---"
+                           FontSize="9" TextColor="#7B9BB5"
+                           HorizontalOptions="End" CharacterSpacing="1"/>
+                </VerticalStackLayout>
+
+                <!-- Tombol Keluar -->
+                <Button Grid.Column="3" Text="KELUAR"
+                        FontSize="10" FontAttributes="Bold"
+                        TextColor="#FF3366" BackgroundColor="#FF336618"
+                        BorderColor="#FF336650" BorderWidth="1"
+                        CornerRadius="8" Padding="14,8"
+                        Clicked="OnLogoutClicked"/>
+            </Grid>
+        </Border>
+
+        <!-- Garis bawah topbar -->
+        <BoxView Grid.Row="0" VerticalOptions="End" HeightRequest="1"
+                 BackgroundColor="#00D4FF33"/>
+
+        <!-- ══ KONTEN UTAMA ══ -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="18,16" Spacing="14">
+
+                <!-- ── ALERT BANNER ── -->
+                <Border x:Name="AlertBanner" Style="{StaticResource CardStyle}"
+                        Stroke="#00FF8855" BackgroundColor="#00FF8812">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Border Grid.Column="0" BackgroundColor="#00FF8833"
+                                Stroke="#00FF8866" StrokeShape="RoundRectangle 8"
+                                WidthRequest="38" HeightRequest="38" Padding="0">
+                            <Label x:Name="AlertIcon" Text="✓" FontSize="18"
+                                   TextColor="#00FF88"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label x:Name="AlertTitle" Text="STATUS NORMAL"
+                                   FontSize="10" FontAttributes="Bold"
+                                   TextColor="#00FF88" CharacterSpacing="2"/>
+                            <Label x:Name="AlertMessage"
+                                   Text="Semua sensor dalam kondisi normal."
+                                   FontSize="12" TextColor="#E8F4FD"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2" x:Name="AlertTime" Text="--:--"
+                               FontSize="10" TextColor="#7B9BB5" VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+
+                <!-- ── 4 KARTU METRIK ── -->
+                <Label Text="MONITORING REAL-TIME" Style="{StaticResource CardTitle}"/>
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+
+                    <!-- Tinggi Air -->
+                    <Border Grid.Column="0" Style="{StaticResource CardStyle}" Stroke="#00D4FF44">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="TINGGI AIR" Style="{StaticResource CardTitle}"/>
+                            <HorizontalStackLayout Spacing="3" VerticalOptions="Center">
+                                <Label x:Name="WaterLevelValue" Text="--"
+                                       Style="{StaticResource MetricValue}"/>
+                                <Label Text="cm" FontSize="10" TextColor="#7B9BB5"
+                                       VerticalOptions="End" Margin="0,0,0,4"/>
+                            </HorizontalStackLayout>
+                            <Grid HeightRequest="3" BackgroundColor="#112240">
+                                <BoxView x:Name="WaterBar" BackgroundColor="#00D4FF"
+                                         HorizontalOptions="Start" WidthRequest="0" HeightRequest="3"/>
+                            </Grid>
+                            <Label x:Name="WaterStatus" Text="Normal"
+                                   FontSize="10" TextColor="#00FF88"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Debit Air -->
+                    <Border Grid.Column="1" Style="{StaticResource CardStyle}" Stroke="#00FF8844">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="DEBIT AIR" Style="{StaticResource CardTitle}"/>
+                            <HorizontalStackLayout Spacing="3" VerticalOptions="Center">
+                                <Label x:Name="FlowRateValue" Text="--"
+                                       Style="{StaticResource MetricValue}" TextColor="#00FF88"/>
+                                <Label Text="m³/s" FontSize="10" TextColor="#7B9BB5"
+                                       VerticalOptions="End" Margin="0,0,0,4"/>
+                            </HorizontalStackLayout>
+                            <Grid HeightRequest="3" BackgroundColor="#112240">
+                                <BoxView x:Name="FlowBar" BackgroundColor="#00FF88"
+                                         HorizontalOptions="Start" WidthRequest="0" HeightRequest="3"/>
+                            </Grid>
+                            <Label x:Name="FlowStatus" Text="Normal"
+                                   FontSize="10" TextColor="#00FF88"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Curah Hujan -->
+                    <Border Grid.Column="2" Style="{StaticResource CardStyle}" Stroke="#FFD60044">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="CURAH HUJAN" Style="{StaticResource CardTitle}"/>
+                            <HorizontalStackLayout Spacing="3" VerticalOptions="Center">
+                                <Label x:Name="RainfallValue" Text="--"
+                                       Style="{StaticResource MetricValue}" TextColor="#FFD600"/>
+                                <Label Text="mm/h" FontSize="10" TextColor="#7B9BB5"
+                                       VerticalOptions="End" Margin="0,0,0,4"/>
+                            </HorizontalStackLayout>
+                            <Grid HeightRequest="3" BackgroundColor="#112240">
+                                <BoxView x:Name="RainBar" BackgroundColor="#FFD600"
+                                         HorizontalOptions="Start" WidthRequest="0" HeightRequest="3"/>
+                            </Grid>
+                            <Label x:Name="RainStatus" Text="Ringan"
+                                   FontSize="10" TextColor="#00FF88"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Suhu Air -->
+                    <Border Grid.Column="3" Style="{StaticResource CardStyle}" Stroke="#FF6B3544">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="SUHU AIR" Style="{StaticResource CardTitle}"/>
+                            <HorizontalStackLayout Spacing="3" VerticalOptions="Center">
+                                <Label x:Name="TempValue" Text="--"
+                                       Style="{StaticResource MetricValue}" TextColor="#FF6B35"/>
+                                <Label Text="°C" FontSize="10" TextColor="#7B9BB5"
+                                       VerticalOptions="End" Margin="0,0,0,4"/>
+                            </HorizontalStackLayout>
+                            <Grid HeightRequest="3" BackgroundColor="#112240">
+                                <BoxView x:Name="TempBar" BackgroundColor="#FF6B35"
+                                         HorizontalOptions="Start" WidthRequest="0" HeightRequest="3"/>
+                            </Grid>
+                            <Label x:Name="TempStatus" Text="Normal"
+                                   FontSize="10" TextColor="#00FF88"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- ── LEVEL PERINGATAN + POS PANTAU ── -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                    <!-- Level Banjir -->
+                    <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="LEVEL PERINGATAN BANJIR" Style="{StaticResource CardTitle}"/>
+
+                            <!-- Bar Siaga 1 -->
+                            <Grid ColumnDefinitions="56,*,36" ColumnSpacing="6">
+                                <Label Grid.Column="0" Text="SIAGA 1" FontSize="9"
+                                       FontAttributes="Bold" TextColor="#FF3366"
+                                       VerticalOptions="Center"/>
+                                <Border Grid.Column="1" BackgroundColor="#FF336618"
+                                        Stroke="#FF336644" StrokeShape="RoundRectangle 3"
+                                        Padding="0" HeightRequest="16">
+                                    <BoxView x:Name="Siaga1Bar" BackgroundColor="#FF3366"
+                                             HorizontalOptions="Start" WidthRequest="0"/>
+                                </Border>
+                                <Label Grid.Column="2" x:Name="Siaga1Pct" Text="0%"
+                                       FontSize="9" TextColor="#FF3366" VerticalOptions="Center"/>
+                            </Grid>
+
+                            <!-- Bar Siaga 2 -->
+                            <Grid ColumnDefinitions="56,*,36" ColumnSpacing="6">
+                                <Label Grid.Column="0" Text="SIAGA 2" FontSize="9"
+                                       FontAttributes="Bold" TextColor="#FFD600"
+                                       VerticalOptions="Center"/>
+                                <Border Grid.Column="1" BackgroundColor="#FFD60018"
+                                        Stroke="#FFD60044" StrokeShape="RoundRectangle 3"
+                                        Padding="0" HeightRequest="16">
+                                    <BoxView x:Name="Siaga2Bar" BackgroundColor="#FFD600"
+                                             HorizontalOptions="Start" WidthRequest="0"/>
+                                </Border>
+                                <Label Grid.Column="2" x:Name="Siaga2Pct" Text="0%"
+                                       FontSize="9" TextColor="#FFD600" VerticalOptions="Center"/>
+                            </Grid>
+
+                            <!-- Bar Normal -->
+                            <Grid ColumnDefinitions="56,*,36" ColumnSpacing="6">
+                                <Label Grid.Column="0" Text="NORMAL" FontSize="9"
+                                       FontAttributes="Bold" TextColor="#00FF88"
+                                       VerticalOptions="Center"/>
+                                <Border Grid.Column="1" BackgroundColor="#00FF8818"
+                                        Stroke="#00FF8844" StrokeShape="RoundRectangle 3"
+                                        Padding="0" HeightRequest="16">
+                                    <BoxView x:Name="NormalBar" BackgroundColor="#00FF88"
+                                             HorizontalOptions="Start" WidthRequest="0"/>
+                                </Border>
+                                <Label Grid.Column="2" x:Name="NormalPct" Text="0%"
+                                       FontSize="9" TextColor="#00FF88" VerticalOptions="Center"/>
+                            </Grid>
+
+                            <!-- Badge status saat ini -->
+                            <Border x:Name="CurrentLevelFrame"
+                                    BackgroundColor="#00FF8815" Stroke="#00FF8850"
+                                    StrokeShape="RoundRectangle 8" Padding="12,10">
+                                <HorizontalStackLayout Spacing="10">
+                                    <Label x:Name="CurrentLevelIcon" Text="✓"
+                                           FontSize="18" TextColor="#00FF88" VerticalOptions="Center"/>
+                                    <VerticalStackLayout Spacing="1" VerticalOptions="Center">
+                                        <Label Text="STATUS SAAT INI" FontSize="8"
+                                               TextColor="#7B9BB5" CharacterSpacing="1.5"/>
+                                        <Label x:Name="CurrentLevelLabel" Text="NORMAL — AMAN"
+                                               FontSize="13" FontAttributes="Bold" TextColor="#00FF88"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Pos Pantau -->
+                    <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="STATUS POS PANTAU" Style="{StaticResource CardTitle}"/>
+                            <VerticalStackLayout x:Name="StationList" Spacing="8"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- ── MENU PETUGAS (user biasa) ── -->
+                <Label Text="MENU PETUGAS" Style="{StaticResource CardTitle}"/>
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
+                      ColumnSpacing="10" RowSpacing="10">
+
+                    <Border Grid.Row="0" Grid.Column="0"
+                            BackgroundColor="#FF336618" Stroke="#FF336650"
+                            StrokeShape="RoundRectangle 10" Padding="14,12">
+                        <HorizontalStackLayout Spacing="12">
+                            <Label Text="🆘" FontSize="20" VerticalOptions="Center"/>
+                            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                <Label Text="Laporkan Kejadian"
+                                       TextColor="#FF3366" FontSize="13" FontAttributes="Bold"/>
+                                <Label Text="Kirim laporan darurat"
+                                       TextColor="#7B9BB5" FontSize="10"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="0" Grid.Column="1"
+                            BackgroundColor="#00D4FF18" Stroke="#00D4FF50"
+                            StrokeShape="RoundRectangle 10" Padding="14,12">
+                        <HorizontalStackLayout Spacing="12">
+                            <Label Text="📍" FontSize="20" VerticalOptions="Center"/>
+                            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                <Label Text="Lokasi Pos Bantuan"
+                                       TextColor="#00D4FF" FontSize="13" FontAttributes="Bold"/>
+                                <Label Text="Lihat peta dan titik bantuan"
+                                       TextColor="#7B9BB5" FontSize="10"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0"
+                            BackgroundColor="#00FF8818" Stroke="#00FF8850"
+                            StrokeShape="RoundRectangle 10" Padding="14,12">
+                        <HorizontalStackLayout Spacing="12">
+                            <Label Text="📞" FontSize="20" VerticalOptions="Center"/>
+                            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                <Label Text="Tim Darurat"
+                                       TextColor="#00FF88" FontSize="13" FontAttributes="Bold"/>
+                                <Label Text="Koordinasi tim lapangan"
+                                       TextColor="#7B9BB5" FontSize="10"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1"
+                            BackgroundColor="#FFD60018" Stroke="#FFD60050"
+                            StrokeShape="RoundRectangle 10" Padding="14,12">
+                        <HorizontalStackLayout Spacing="12">
+                            <Label Text="📦" FontSize="20" VerticalOptions="Center"/>
+                            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                <Label Text="Ketersediaan Logistik"
+                                       TextColor="#FFD600" FontSize="13" FontAttributes="Bold"/>
+                                <Label Text="Cek stok dan distribusi"
+                                       TextColor="#7B9BB5" FontSize="10"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- ── LOG KEJADIAN ── -->
+                <Border Style="{StaticResource CardStyle}">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="LOG KEJADIAN TERKINI"
+                                   Style="{StaticResource CardTitle}"/>
+                            <Label Grid.Column="1" x:Name="LogCountLabel" Text="0 event"
+                                   FontSize="10" TextColor="#3D5A73"/>
+                        </Grid>
+                        <VerticalStackLayout x:Name="EventLogList" Spacing="5"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ══ ADMIN PANEL ══ -->
+                <VerticalStackLayout x:Name="AdminPanel" IsVisible="False" Spacing="12">
+
+                    <Label Text="PANEL ADMINISTRATOR" Style="{StaticResource CardTitle}"
+                           TextColor="#FF6B35" CharacterSpacing="2"/>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+
+                        <!-- Kelola User -->
+                        <Border Grid.Column="0" BackgroundColor="#0A1628"
+                                Stroke="#FF6B3544" StrokeShape="RoundRectangle 12" Padding="14">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="MANAJEMEN PENGGUNA" Style="{StaticResource CardTitle}"
+                                       TextColor="#FF6B35"/>
+                                <Label x:Name="UserCountLabel" Text="-- pengguna"
+                                       FontSize="20" FontAttributes="Bold" TextColor="#FF6B35"/>
+                                <Label Text="Terdaftar di sistem" FontSize="10" TextColor="#7B9BB5"/>
+                                <Button Text="KELOLA USER" FontSize="10" FontAttributes="Bold"
+                                        TextColor="#FF6B35" BackgroundColor="#FF6B3520"
+                                        BorderColor="#FF6B3550" BorderWidth="1"
+                                        CornerRadius="8" Padding="0,10"
+                                        Clicked="OnUserManagementClicked"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Reset Data -->
+                        <Border Grid.Column="1" BackgroundColor="#0A1628"
+                                Stroke="#00D4FF44" StrokeShape="RoundRectangle 12" Padding="14">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="RESET DATA" Style="{StaticResource CardTitle}"/>
+                                <Label Text="Hapus Data" FontSize="20"
+                                       FontAttributes="Bold" TextColor="#00D4FF"/>
+                                <Label Text="Akun atau factory reset" FontSize="10" TextColor="#7B9BB5"/>
+                                <Button Text="RESET DATA" FontSize="10" FontAttributes="Bold"
+                                        TextColor="#00D4FF" BackgroundColor="#00D4FF20"
+                                        BorderColor="#00D4FF50" BorderWidth="1"
+                                        CornerRadius="8" Padding="0,10"
+                                        Clicked="OnResetDataClicked"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Threshold -->
+                        <Border Grid.Column="2" BackgroundColor="#0A1628"
+                                Stroke="#FFD60044" StrokeShape="RoundRectangle 12" Padding="14">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="BATAS PERINGATAN" Style="{StaticResource CardTitle}"
+                                       TextColor="#FFD600"/>
+                                <Label Text="Konfigurasi" FontSize="20"
+                                       FontAttributes="Bold" TextColor="#FFD600"/>
+                                <Label Text="Atur ambang batas sensor" FontSize="10" TextColor="#7B9BB5"/>
+                                <Button Text="KONFIGURASI" FontSize="10" FontAttributes="Bold"
+                                        TextColor="#FFD600" BackgroundColor="#FFD60020"
+                                        BorderColor="#FFD60050" BorderWidth="1"
+                                        CornerRadius="8" Padding="0,10"
+                                        Clicked="OnConfigThresholdClicked"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- Tabel pengguna terdaftar -->
+                    <Border BackgroundColor="#0A1628" Stroke="#FF6B3533"
+                            StrokeShape="RoundRectangle 12" Padding="14">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="PENGGUNA TERDAFTAR" Style="{StaticResource CardTitle}"
+                                   TextColor="#FF6B35"/>
+                            <!-- Header -->
+                            <Grid ColumnDefinitions="*,80,70"
+                                  BackgroundColor="#112240" Padding="10,6">
+                                <Label Grid.Column="0" Text="USERNAME" FontSize="10"
+                                       FontAttributes="Bold" TextColor="#7B9BB5" CharacterSpacing="1"/>
+                                <Label Grid.Column="1" Text="ROLE" FontSize="10"
+                                       FontAttributes="Bold" TextColor="#7B9BB5"
+                                       CharacterSpacing="1" HorizontalOptions="Center"/>
+                                <Label Grid.Column="2" Text="WAJAH" FontSize="10"
+                                       FontAttributes="Bold" TextColor="#7B9BB5"
+                                       CharacterSpacing="1" HorizontalOptions="Center"/>
+                            </Grid>
+                            <VerticalStackLayout x:Name="UserTable" Spacing="4"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ── FOOTER ── -->
+                <VerticalStackLayout Spacing="4" Padding="0,6,0,0">
+                    <BoxView HeightRequest="1" BackgroundColor="#112240"/>
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                        <Label Grid.Column="0"
+                               Text="HIDROWATCH v1.0 — Sistem Monitoring Pengendalian Air Real-Time"
+                               FontSize="10" TextColor="#3D5A73"/>
+                        <Label Grid.Column="1" x:Name="MemUsageLabel"
+                               Text="MEM: -- MB" FontSize="10" TextColor="#3D5A73"/>
+                    </Grid>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

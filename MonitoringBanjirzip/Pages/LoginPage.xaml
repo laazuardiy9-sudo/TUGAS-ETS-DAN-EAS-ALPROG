@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MonitoringBanjir.Pages.LoginPage"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <!-- Background Image -->
+        <Image Source="flood_bg.jpg" Aspect="AspectFill" />
+        
+        <!-- Dark Overlay for better contrast -->
+        <BoxView BackgroundColor="#22000000" />
+
+        <ScrollView VerticalOptions="Center">
+            <VerticalStackLayout Padding="40,24" Spacing="28" VerticalOptions="Center">
+
+                <!-- Logo & Nama Sistem -->
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Border BackgroundColor="#22FFFFFF"
+                            StrokeShape="RoundRectangle 20"
+                            Stroke="#44FFFFFF" StrokeThickness="1.5"
+                            WidthRequest="80" HeightRequest="80"
+                            HorizontalOptions="Center">
+                        <Label Text="🛡️" FontSize="38"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+
+                    <Label Text="HIDROWATCH"
+                           FontSize="24" FontAttributes="Bold"
+                           TextColor="White" CharacterSpacing="2"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="Sistem Pemantauan Banjir &amp; Respons Darurat"
+                           FontSize="12" TextColor="#A5C9EB"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Form Card with Glassmorphic Transparency -->
+                <Border BackgroundColor="#D0081426"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="#33FFFFFF" StrokeThickness="1"
+                        Padding="28,28"
+                        MaximumWidthRequest="450"
+                        HorizontalOptions="Center"
+                        WidthRequest="380">
+                    <VerticalStackLayout Spacing="18">
+
+                        <Label Text="MASUK KE SISTEM"
+                               FontSize="13" FontAttributes="Bold"
+                               TextColor="#00D4FF" CharacterSpacing="1.5"
+                               HorizontalOptions="Center"/>
+
+                        <!-- Username -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Username" TextColor="#A5C9EB"
+                                   FontSize="12" FontAttributes="Bold"/>
+                            <Border BackgroundColor="#15FFFFFF"
+                                    StrokeShape="RoundRectangle 8"
+                                    Stroke="#22FFFFFF" StrokeThickness="1">
+                                <Entry x:Name="UsernameEntry"
+                                       Placeholder="Masukkan username"
+                                       PlaceholderColor="#64748B"
+                                       TextColor="White"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="46"
+                                       Margin="12,0"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Password -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Password" TextColor="#A5C9EB"
+                                   FontSize="12" FontAttributes="Bold"/>
+                            <Border BackgroundColor="#15FFFFFF"
+                                    StrokeShape="RoundRectangle 8"
+                                    Stroke="#22FFFFFF" StrokeThickness="1">
+                                <Entry x:Name="PasswordEntry"
+                                       Placeholder="Masukkan password"
+                                       PlaceholderColor="#64748B"
+                                       TextColor="White" IsPassword="True"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="46"
+                                       Margin="12,0"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Error -->
+                        <Border x:Name="ErrorBorder"
+                                BackgroundColor="#AA7F1D1D"
+                                StrokeShape="RoundRectangle 8"
+                                Stroke="#EF4444" Padding="12,8"
+                                IsVisible="False">
+                            <Label x:Name="ErrorLabel" Text=""
+                                   TextColor="White" FontSize="12"
+                                   HorizontalOptions="Center"/>
+                        </Border>
+
+                        <!-- Tombol Masuk -->
+                        <Button Text="MASUK"
+                                BackgroundColor="#0088FF"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                HeightRequest="48"
+                                CornerRadius="8"
+                                Clicked="OnLoginClicked"/>
+
+                        <!-- Divider -->
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
+                            <BoxView WidthRequest="60" HeightRequest="1"
+                                     Color="#33FFFFFF" VerticalOptions="Center"/>
+                            <Label Text="atau" TextColor="#64748B" FontSize="12"/>
+                            <BoxView WidthRequest="60" HeightRequest="1"
+                                     Color="#33FFFFFF" VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <!-- Tombol Daftar -->
+                        <Button Text="DAFTAR AKUN BARU"
+                                BackgroundColor="Transparent"
+                                BorderColor="#00D4FF" BorderWidth="1.5"
+                                TextColor="#00D4FF"
+                                FontSize="13"
+                                HeightRequest="48" CornerRadius="8"
+                                Clicked="OnRegisterClicked"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Footer -->
+                <Label Text="v1.0 — Powered by Gemini NLP &amp; OpenCV"
+                       TextColor="#64748B" FontSize="11"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

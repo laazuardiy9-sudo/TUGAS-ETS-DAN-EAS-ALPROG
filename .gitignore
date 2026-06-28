@@ -3,6 +3,12 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+# ── Secrets & API Keys (JANGAN PERNAH DI-COMMIT!) ────────────────
+# File ini berisi API Key dan password database. JANGAN di-commit!
+# Salin dari secrets.example.json dan isi dengan credential Anda.
+secrets.json
+**/secrets.json
+
 # User-specific files
 *.rsuser
 *.suo

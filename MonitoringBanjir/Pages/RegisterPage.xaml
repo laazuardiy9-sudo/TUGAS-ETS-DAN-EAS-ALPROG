@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MonitoringBanjir.Pages.RegisterPage"
+             Title="Pendaftaran Akun">
+
+    <Grid>
+        <!-- Background Image -->
+        <Image Source="flood_bg.jpg" Aspect="AspectFill" />
+        
+        <!-- Dark Overlay -->
+        <BoxView BackgroundColor="#33000000" />
+
+        <ScrollView>
+            <VerticalStackLayout Padding="32,24" Spacing="20" HorizontalOptions="Center" WidthRequest="400" MaximumWidthRequest="500">
+
+                <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                    <Label Text="DAFTAR AKUN"
+                           FontSize="22" FontAttributes="Bold"
+                           TextColor="White" CharacterSpacing="2"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Buat akun Masyarakat Umum untuk memantau kondisi banjir"
+                           TextColor="#A5C9EB" FontSize="12"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                    
+                    <!-- Info badge role -->
+                    <Border BackgroundColor="#1E293B" Stroke="#00D4FF"
+                            StrokeShape="RoundRectangle 8" Padding="10,6" Margin="0,8,0,0">
+                        <Label Text="👤  Peran Akun: MASYARAKAT UMUM (Read-Only)"
+                               TextColor="#00D4FF" FontSize="11" FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Card Form -->
+                <Border BackgroundColor="#D0081426"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="#33FFFFFF" StrokeThickness="1"
+                        Padding="24">
+                    <VerticalStackLayout Spacing="14">
+
+                        <!-- Nama Lengkap -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="NAMA LENGKAP" TextColor="#A5C9EB"
+                                   FontSize="11" FontAttributes="Bold"/>
+                            <Border BackgroundColor="#15FFFFFF"
+                                    StrokeShape="RoundRectangle 8"
+                                    Stroke="#22FFFFFF">
+                                <Entry x:Name="FullNameEntry"
+                                       Placeholder="Nama lengkap Anda"
+                                       PlaceholderColor="#64748B"
+                                       TextColor="White"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="46" Margin="12,0"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Username -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="USERNAME" TextColor="#A5C9EB"
+                                   FontSize="11" FontAttributes="Bold"/>
+                            <Border BackgroundColor="#15FFFFFF"
+                                    StrokeShape="RoundRectangle 8"
+                                    Stroke="#22FFFFFF">
+                                <Entry x:Name="UsernameEntry"
+                                       Placeholder="Minimal 3 karakter"
+                                       PlaceholderColor="#64748B"
+                                       TextColor="White"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="46" Margin="12,0"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Email -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="EMAIL (opsional)" TextColor="#A5C9EB"
+                                   FontSize="11" FontAttributes="Bold"/>
+                            <Border BackgroundColor="#15FFFFFF"
+                                    StrokeShape="RoundRectangle 8"
+                                    Stroke="#22FFFFFF">
+                                <Entry x:Name="EmailEntry"
+                                       Placeholder="contoh@email.com"
+                                       PlaceholderColor="#64748B"
+                                       TextColor="White" Keyboard="Email"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="46" Margin="12,0"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Password -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="PASSWORD" TextColor="#A5C9EB"
+                                   FontSize="11" FontAttributes="Bold"/>
+                            <Border BackgroundColor="#15FFFFFF"
+                                    StrokeShape="RoundRectangle 8"
+                                    Stroke="#22FFFFFF">
+                                <Entry x:Name="PasswordEntry"
+                                       Placeholder="Minimal 6 karakter"
+                                       PlaceholderColor="#64748B"
+                                       TextColor="White" IsPassword="True"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="46" Margin="12,0"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Konfirmasi -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="KONFIRMASI PASSWORD" TextColor="#A5C9EB"
+                                   FontSize="11" FontAttributes="Bold"/>
+                            <Border BackgroundColor="#15FFFFFF"
+                                    StrokeShape="RoundRectangle 8"
+                                    Stroke="#22FFFFFF">
+                                <Entry x:Name="ConfirmPasswordEntry"
+                                       Placeholder="Ulangi password"
+                                       PlaceholderColor="#64748B"
+                                       TextColor="White" IsPassword="True"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="46" Margin="12,0"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Error -->
+                        <Border x:Name="ErrorBorder"
+                                BackgroundColor="#AA7F1D1D"
+                                StrokeShape="RoundRectangle 8"
+                                Stroke="#EF4444" Padding="12,8"
+                                IsVisible="False">
+                            <Label x:Name="ErrorLabel" Text=""
+                                   TextColor="White" FontSize="12"
+                                   HorizontalOptions="Center"/>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="LANJUT — REKAM WAJAH"
+                        BackgroundColor="#0088FF" TextColor="White"
+                        FontAttributes="Bold"
+                        HeightRequest="50" CornerRadius="8"
+                        Clicked="OnRegisterClicked"/>
+
+                <VerticalStackLayout Spacing="4" Margin="0,10,0,0">
+                    <Label Text="Sudah punya akun?"
+                           TextColor="#64748B" FontSize="12"
+                           HorizontalOptions="Center"/>
+                    <Button Text="Masuk ke Akun"
+                            BackgroundColor="Transparent"
+                            TextColor="#00D4FF" FontSize="13"
+                            HeightRequest="40"
+                            Clicked="OnBackToLoginClicked"/>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

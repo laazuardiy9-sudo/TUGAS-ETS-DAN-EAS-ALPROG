@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MonitoringBanjir.Pages.SimulasiAIPage"
+             Title="Simulasi &amp; Analisis AI">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="CardStyle" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="#D0081426"/>
+                <Setter Property="Stroke" Value="#33FFFFFF"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter Property="StrokeShape" Value="RoundRectangle 12"/>
+                <Setter Property="Padding" Value="16"/>
+            </Style>
+            <Style x:Key="TitleText" TargetType="Label">
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="CharacterSpacing" Value="1.5"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+        <!-- Background Image -->
+        <Image Source="flood_bg.jpg" Aspect="AspectFill" />
+        
+        <!-- Dark Overlay -->
+        <BoxView BackgroundColor="#33000000" />
+
+        <Grid RowDefinitions="Auto,*">
+
+            <!-- HEADER -->
+            <Border Grid.Row="0" BackgroundColor="#D0081426" Stroke="#33FFFFFF" StrokeThickness="1" Padding="20,15">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Button Grid.Column="0" Text="◀ KEMBALI" BackgroundColor="Transparent" 
+                            TextColor="#00D4FF" FontAttributes="Bold" FontSize="11" Clicked="OnBackClicked"
+                            Padding="0" HorizontalOptions="Start"/>
+                    <Label Grid.Column="1" Text="LABORATORIUM AI &amp; ALGORITMA" 
+                           TextColor="White" FontAttributes="Bold" FontSize="14" 
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                    <Label Grid.Column="2" Text="🧠" FontSize="24" VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- KONTEN -->
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="18" Spacing="16" HorizontalOptions="Center" WidthRequest="400" MaximumWidthRequest="500">
+
+                    <Label Text="Simulasikan input sensor (Tinggi Air dan Curah Hujan) untuk melihat bagaimana 3 algoritma kecerdasan buatan memberikan analisis secara real-time."
+                           TextColor="#A5C9EB" FontSize="11" HorizontalTextAlignment="Center"/>
+
+                    <!-- 1. SLIDER INPUT -->
+                    <Border Style="{StaticResource CardStyle}">
+                        <VerticalStackLayout Spacing="14">
+                            <Label Text="🎛  KONTROL PARAMETER SENSOR" Style="{StaticResource TitleText}" TextColor="White"/>
+                            
+                            <!-- Tinggi Air -->
+                            <VerticalStackLayout Spacing="4">
+                                <Grid>
+                                    <Label Text="TINGGI AIR" FontSize="10" TextColor="#A5C9EB" HorizontalOptions="Start"/>
+                                    <Label x:Name="WaterLabel" Text="0 cm" FontSize="12" FontAttributes="Bold" TextColor="#00D4FF" HorizontalOptions="End"/>
+                                </Grid>
+                                <Slider x:Name="WaterSlider" Minimum="0" Maximum="350" Value="10" 
+                                        MinimumTrackColor="#00D4FF" MaximumTrackColor="#22FFFFFF"
+                                        ValueChanged="OnSliderValueChanged"/>
+                                <Grid>
+                                    <Label Text="0 cm (Kering)" FontSize="9" TextColor="#64748B" HorizontalOptions="Start"/>
+                                    <Label Text="350 cm (Banjir)" FontSize="9" TextColor="#64748B" HorizontalOptions="End"/>
+                                </Grid>
+                            </VerticalStackLayout>
+
+                            <!-- Curah Hujan -->
+                            <VerticalStackLayout Spacing="4">
+                                <Grid>
+                                    <Label Text="CURAH HUJAN" FontSize="10" TextColor="#A5C9EB" HorizontalOptions="Start"/>
+                                    <Label x:Name="RainLabel" Text="0 mm/h" FontSize="12" FontAttributes="Bold" TextColor="#00FF88" HorizontalOptions="End"/>
+                                </Grid>
+                                <Slider x:Name="RainSlider" Minimum="0" Maximum="100" Value="2" 
+                                        MinimumTrackColor="#00FF88" MaximumTrackColor="#22FFFFFF"
+                                        ValueChanged="OnSliderValueChanged"/>
+                                <Grid>
+                                    <Label Text="0 mm/h (Cerah)" FontSize="9" TextColor="#64748B" HorizontalOptions="Start"/>
+                                    <Label Text="100 mm/h (Ekstrem)" FontSize="9" TextColor="#64748B" HorizontalOptions="End"/>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <BoxView HeightRequest="1" Color="#33FFFFFF" Margin="0,10"/>
+
+                    <!-- 2. HASIL ANALISIS FUZZY LOGIC -->
+                    <Border Style="{StaticResource CardStyle}" Stroke="#33FFD600" BackgroundColor="#D02B210B">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="1. FUZZY LOGIC (MAMDANI)" Style="{StaticResource TitleText}" TextColor="#FFD600"/>
+                            <Label Text="Memberikan keputusan linguistik menggunakan basis aturan (Rule Base) dan derajat keanggotaan (Fuzzification)."
+                                   FontSize="10" TextColor="#A5C9EB"/>
+                            <Border BackgroundColor="#15FFFFFF" Stroke="#22FFFFFF" StrokeShape="RoundRectangle 8" Padding="12">
+                                <Label x:Name="FuzzyResultLabel" Text="-" TextColor="White" FontSize="12"/>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- 3. HASIL ANALISIS NEURAL NETWORK -->
+                    <Border Style="{StaticResource CardStyle}" Stroke="#3300D4FF" BackgroundColor="#D0081426">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="2. NEURAL NETWORK (FEED FORWARD)" Style="{StaticResource TitleText}" TextColor="#00D4FF"/>
+                            <Label Text="Jaringan saraf tiruan (1 hidden layer) yang dilatih dengan Backpropagation untuk memprediksi probabilitas numerik potensi banjir."
+                                   FontSize="10" TextColor="#A5C9EB"/>
+                            <Border BackgroundColor="#15FFFFFF" Stroke="#22FFFFFF" StrokeShape="RoundRectangle 8" Padding="12">
+                                <Label x:Name="NNResultLabel" Text="-" TextColor="White" FontSize="12"/>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- 4. HASIL ANALISIS K-MEANS -->
+                    <Border Style="{StaticResource CardStyle}" Stroke="#33FF3366" BackgroundColor="#D0350917">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="3. K-MEANS CLUSTERING" Style="{StaticResource TitleText}" TextColor="#FF3366"/>
+                            <Label Text="Algoritma Unsupervised Machine Learning yang mengukur jarak Euclidean untuk mengelompokkan input ke dalam klaster risiko."
+                                   FontSize="10" TextColor="#A5C9EB"/>
+                            <Border BackgroundColor="#15FFFFFF" Stroke="#22FFFFFF" StrokeShape="RoundRectangle 8" Padding="12">
+                                <Label x:Name="KMeansResultLabel" Text="-" TextColor="White" FontSize="12"/>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Grid>
+</ContentPage>

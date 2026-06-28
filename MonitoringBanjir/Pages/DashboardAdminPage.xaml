@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MonitoringBanjir.Pages.DashboardAdminPage"
+             Title="Admin Panel">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="CardStyle" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="#D0081426"/>
+                <Setter Property="Stroke" Value="#33FFFFFF"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter Property="StrokeShape" Value="RoundRectangle 12"/>
+                <Setter Property="Padding" Value="16"/>
+            </Style>
+            <Style x:Key="CardTitle" TargetType="Label">
+                <Setter Property="FontSize" Value="10"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="TextColor" Value="#A5C9EB"/>
+                <Setter Property="CharacterSpacing" Value="2"/>
+            </Style>
+            <Style x:Key="StatValue" TargetType="Label">
+                <Setter Property="FontSize" Value="28"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="HorizontalOptions" Value="Center"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+        <!-- Background Image -->
+        <Image Source="flood_bg.jpg" Aspect="AspectFill" />
+        
+        <!-- Dark Overlay -->
+        <BoxView BackgroundColor="#33000000" />
+
+        <Grid RowDefinitions="Auto,*">
+
+            <!-- ══ TOP BAR ══ -->
+            <Border Grid.Row="0" BackgroundColor="#D0081426"
+                    Stroke="#33FFFFFF" StrokeThickness="1" Padding="20,14">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="14">
+                    <Border Grid.Column="0"
+                            BackgroundColor="#1E293B" Stroke="#FF6B35"
+                            StrokeShape="RoundRectangle 24"
+                            WidthRequest="44" HeightRequest="44">
+                        <Label Text="👑" FontSize="22"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                        <Label x:Name="WelcomeLabel" Text="—"
+                               FontSize="16" FontAttributes="Bold" TextColor="White"/>
+                        <HorizontalStackLayout Spacing="6">
+                            <Label Text="ADMINISTRATOR"
+                                   FontSize="10" FontAttributes="Bold"
+                                   TextColor="#FF6B35" CharacterSpacing="1.5"/>
+                            <Label x:Name="TimeLabel" Text=""
+                                   FontSize="10" TextColor="#A5C9EB"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" Spacing="1"
+                                         VerticalOptions="Center" HorizontalOptions="End">
+                        <Label x:Name="ClockLabel" Text="--:--:--"
+                               FontSize="15" FontAttributes="Bold"
+                               TextColor="#00FF88" HorizontalOptions="End"/>
+                        <Label x:Name="DateLabel" Text="---"
+                               FontSize="9" TextColor="#A5C9EB"
+                               HorizontalOptions="End" CharacterSpacing="1"/>
+                    </VerticalStackLayout>
+                    <Button Grid.Column="3" Text="KELUAR"
+                            FontSize="10" FontAttributes="Bold"
+                            TextColor="White" BackgroundColor="#55D32F2F"
+                            BorderColor="#D32F2F" BorderWidth="1"
+                            CornerRadius="8" Padding="14,8"
+                            Clicked="OnLogoutClicked"/>
+                </Grid>
+            </Border>
+
+            <!-- ══ KONTEN ══ -->
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="18,16" Spacing="14">
+
+                    <!-- ── STATISTIK USER ── -->
+                    <Label Text="STATISTIK PENGGUNA SISTEM" Style="{StaticResource CardTitle}"/>
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                        <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="TOTAL USER" Style="{StaticResource CardTitle}"/>
+                                <Label x:Name="TotalUsersLabel" Text="—"
+                                       Style="{StaticResource StatValue}" TextColor="#FF6B35"/>
+                                <Label Text="akun terdaftar" FontSize="10" TextColor="#A5C9EB"
+                                       HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="MASYARAKAT UMUM" Style="{StaticResource CardTitle}"/>
+                                <Label x:Name="UmumCountLabel" Text="—"
+                                       Style="{StaticResource StatValue}" TextColor="#00FF88"/>
+                                <Label Text="pengguna" FontSize="10" TextColor="#A5C9EB"
+                                       HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="PETUGAS" Style="{StaticResource CardTitle}"/>
+                                <Label x:Name="PetugasCountLabel" Text="—"
+                                       Style="{StaticResource StatValue}" TextColor="#00D4FF"/>
+                                <Label Text="petugas aktif" FontSize="10" TextColor="#A5C9EB"
+                                       HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="3" Style="{StaticResource CardStyle}">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="LOG HARI INI" Style="{StaticResource CardTitle}"/>
+                                <Label x:Name="TodayLogsLabel" Text="—"
+                                       Style="{StaticResource StatValue}" TextColor="#FFB86C"/>
+                                <Label Text="aktivitas" FontSize="10" TextColor="#A5C9EB"
+                                       HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- ── BUAT AKUN BARU ── -->
+                    <Border Style="{StaticResource CardStyle}">
+                        <VerticalStackLayout Spacing="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0"
+                                       Text="👤  BUAT AKUN PETUGAS / ADMIN"
+                                       Style="{StaticResource CardTitle}" TextColor="#FF6B35"/>
+                                <Label Grid.Column="1" x:Name="CreateStatusLabel"
+                                       Text="" FontSize="10" TextColor="#00FF88"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                            
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="USERNAME" FontSize="11" FontAttributes="Bold"
+                                           TextColor="#A5C9EB"/>
+                                    <Border BackgroundColor="#15FFFFFF" Stroke="#22FFFFFF"
+                                            StrokeShape="RoundRectangle 8">
+                                        <Entry x:Name="NewUsernameEntry"
+                                               Placeholder="Username baru"
+                                               PlaceholderColor="#64748B" TextColor="White"
+                                               BackgroundColor="Transparent"
+                                               HeightRequest="42" Margin="12,0"/>
+                                    </Border>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                    <Label Text="PASSWORD" FontSize="11" FontAttributes="Bold"
+                                           TextColor="#A5C9EB"/>
+                                    <Border BackgroundColor="#15FFFFFF" Stroke="#22FFFFFF"
+                                            StrokeShape="RoundRectangle 8">
+                                        <Entry x:Name="NewPasswordEntry"
+                                               Placeholder="Password"
+                                               PlaceholderColor="#64748B" TextColor="White"
+                                               IsPassword="True"
+                                               BackgroundColor="Transparent"
+                                               HeightRequest="42" Margin="12,0"/>
+                                    </Border>
+                                </VerticalStackLayout>
+                            </Grid>
+                            
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="NAMA LENGKAP" FontSize="11" FontAttributes="Bold"
+                                           TextColor="#A5C9EB"/>
+                                    <Border BackgroundColor="#15FFFFFF" Stroke="#22FFFFFF"
+                                            StrokeShape="RoundRectangle 8">
+                                        <Entry x:Name="NewFullNameEntry"
+                                               Placeholder="Nama lengkap"
+                                               PlaceholderColor="#64748B" TextColor="White"
+                                               BackgroundColor="Transparent"
+                                               HeightRequest="42" Margin="12,0"/>
+                                    </Border>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                    <Label Text="ROLE" FontSize="11" FontAttributes="Bold"
+                                           TextColor="#A5C9EB"/>
+                                    <Border BackgroundColor="#15FFFFFF" Stroke="#22FFFFFF"
+                                            StrokeShape="RoundRectangle 8" Padding="8,0"
+                                            WidthRequest="130">
+                                        <Picker x:Name="RolePicker"
+                                                Title="Pilih role"
+                                                TitleColor="#64748B"
+                                                TextColor="White"
+                                                BackgroundColor="Transparent">
+                                            <Picker.Items>
+                                                <x:String>petugas</x:String>
+                                                <x:String>admin</x:String>
+                                            </Picker.Items>
+                                        </Picker>
+                                    </Border>
+                                </VerticalStackLayout>
+                            </Grid>
+                            
+                            <Button Text="➕  BUAT AKUN BARU"
+                                    FontSize="13" FontAttributes="Bold"
+                                    TextColor="White" BackgroundColor="#0088FF"
+                                    BorderWidth="0"
+                                    CornerRadius="10" HeightRequest="50"
+                                    Clicked="OnCreateUserClicked"/>
+                                    
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,4,0,0">
+                                <Button Grid.Column="0" Text="🧠 BUKA SIMULATOR AI"
+                                        BackgroundColor="#8B5CF6"
+                                        TextColor="White"
+                                        FontAttributes="Bold"
+                                        CornerRadius="8"
+                                        HeightRequest="44"
+                                        Clicked="OnSimulasiAIClicked"/>
+
+                                <Button Grid.Column="1" Text="📊 EXPORT DATABASE"
+                                        BackgroundColor="#22C55E"
+                                        TextColor="White"
+                                        FontAttributes="Bold"
+                                        CornerRadius="8"
+                                        HeightRequest="44"
+                                        Clicked="OnExportExcelClicked"/>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- ── DAFTAR SEMUA USER ── -->
+                    <Border Style="{StaticResource CardStyle}">
+                        <VerticalStackLayout Spacing="10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="📋  DAFTAR SEMUA USER"
+                                       Style="{StaticResource CardTitle}"/>
+                                <Button Grid.Column="1" Text="REFRESH"
+                                        FontSize="10" TextColor="#A5C9EB"
+                                        BackgroundColor="Transparent"
+                                        BorderColor="#33FFFFFF" BorderWidth="1"
+                                        CornerRadius="6" Padding="10,4"
+                                        HeightRequest="30"
+                                        Clicked="OnRefreshClicked"/>
+                            </Grid>
+                             <!-- Header -->
+                             <Grid ColumnDefinitions="*,80,60,45,45"
+                                   BackgroundColor="#15FFFFFF" Padding="10,6">
+                                 <Label Grid.Column="0" Text="USERNAME" FontSize="10"
+                                        FontAttributes="Bold" TextColor="#A5C9EB" CharacterSpacing="1"/>
+                                 <Label Grid.Column="1" Text="ROLE" FontSize="10"
+                                        FontAttributes="Bold" TextColor="#A5C9EB"
+                                        CharacterSpacing="1" HorizontalOptions="Center"/>
+                                 <Label Grid.Column="2" Text="STATUS" FontSize="10"
+                                        FontAttributes="Bold" TextColor="#A5C9EB"
+                                        CharacterSpacing="1" HorizontalOptions="Center"/>
+                                 <Label Grid.Column="3" Grid.ColumnSpan="2" Text="AKSI" FontSize="10"
+                                        FontAttributes="Bold" TextColor="#A5C9EB"
+                                        CharacterSpacing="1" HorizontalOptions="Center"/>
+                             </Grid>
+                            <VerticalStackLayout x:Name="UserListContainer" Spacing="4"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- ── ACTIVITY LOG ── -->
+                    <Border Style="{StaticResource CardStyle}">
+                        <VerticalStackLayout Spacing="10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0"
+                                       Text="🔍  LOG AKTIVITAS SERVER (50 TERAKHIR)"
+                                       Style="{StaticResource CardTitle}" TextColor="#00FF88"/>
+                                <Label Grid.Column="1" x:Name="LogCountLabel"
+                                       Text="" FontSize="10" TextColor="#A5C9EB"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                            <VerticalStackLayout x:Name="ActivityLogContainer" Spacing="4"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- FOOTER -->
+                    <VerticalStackLayout Spacing="4" Padding="0,6,0,0">
+                        <BoxView HeightRequest="1" BackgroundColor="#33FFFFFF"/>
+                        <Label Text="HIDROWATCH — Panel Administrator | Akses Penuh"
+                               FontSize="10" TextColor="#64748B" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Grid>
+</ContentPage>

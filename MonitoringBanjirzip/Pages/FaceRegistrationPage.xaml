@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MonitoringBanjir.Pages.FaceRegistrationPage"
+             Title="Rekam Data Wajah">
+
+    <Grid>
+        <!-- Background Image -->
+        <Image Source="flood_bg.jpg" Aspect="AspectFill" />
+        
+        <!-- Dark Overlay -->
+        <BoxView BackgroundColor="#33000000" />
+
+        <ScrollView>
+            <VerticalStackLayout Padding="24" Spacing="20" HorizontalOptions="Center" WidthRequest="400" MaximumWidthRequest="500">
+
+                <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                    <Label Text="REKAM DATA WAJAH"
+                           FontSize="20" FontAttributes="Bold"
+                           TextColor="White" CharacterSpacing="1.5"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Posisikan wajah di dalam panduan oval"
+                           TextColor="#A5C9EB" FontSize="13"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Kamera dengan panduan oval -->
+                <Grid HorizontalOptions="Center" WidthRequest="300" HeightRequest="340">
+                    <Border StrokeShape="RoundRectangle 16"
+                            Stroke="#44FFFFFF" StrokeThickness="1.5"
+                            Padding="0" BackgroundColor="#0A1628">
+                        <Image x:Name="CameraFeed" Aspect="AspectFill"
+                               BackgroundColor="#0A1628"
+                               WidthRequest="300" HeightRequest="340"/>
+                    </Border>
+                    <Ellipse WidthRequest="180" HeightRequest="240"
+                             HorizontalOptions="Center" VerticalOptions="Center"
+                             Stroke="#00D4FF" StrokeThickness="2.5"
+                             Fill="Transparent"/>
+                </Grid>
+
+                <!-- Glass Panel for controls & progress -->
+                <Border BackgroundColor="#D0081426"
+                        StrokeShape="RoundRectangle 16"
+                        Stroke="#33FFFFFF" StrokeThickness="1"
+                        Padding="20,16">
+                    <VerticalStackLayout Spacing="12">
+                        
+                        <!-- Status -->
+                        <Label x:Name="StatusLabel"
+                               Text="Menunggu kamera..."
+                               TextColor="#00D4FF" FontSize="13" FontAttributes="Bold"
+                               HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+
+                        <!-- Indikator Kecerahan -->
+                        <Border x:Name="BrightnessBorder"
+                                BackgroundColor="#15FFFFFF"
+                                Stroke="#22FFFFFF"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="10,6">
+                            <Label x:Name="BrightnessLabel"
+                                   Text="🌤️ Mendeteksi cahaya..."
+                                   TextColor="#A5C9EB" FontSize="11"
+                                   HorizontalOptions="Center"/>
+                        </Border>
+                        
+                        <!-- Progress -->
+                        <VerticalStackLayout Spacing="4" Margin="0,4,0,0">
+                            <ProgressBar x:Name="SampleProgress" Progress="0"
+                                         ProgressColor="#00D4FF"
+                                         BackgroundColor="#22FFFFFF"
+                                         HeightRequest="6"/>
+                            <Label x:Name="SampleCountLabel" Text="Sampel: 0 / 30"
+                                   TextColor="White" FontSize="12"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Tombol -->
+                <VerticalStackLayout Spacing="10">
+                    <Button x:Name="StartButton"
+                            Text="MULAI REKAM"
+                            BackgroundColor="#0088FF" TextColor="White"
+                            FontAttributes="Bold"
+                            HeightRequest="48" CornerRadius="8"
+                            IsEnabled="False"
+                            Clicked="OnStartClicked"/>
+
+                    <Button x:Name="SaveButton"
+                            Text="SIMPAN DATA WAJAH"
+                            BackgroundColor="#00FF88" TextColor="Black"
+                            FontAttributes="Bold"
+                            HeightRequest="48" CornerRadius="8"
+                            IsEnabled="False"
+                            Clicked="OnSaveClicked"/>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
